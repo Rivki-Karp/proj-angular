@@ -1,0 +1,19 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2>login</h2>
+    <app-dynamic-form 
+      [fields]="loginFields" 
+      submitLabel="login"
+      [isLoading]="authStore.isLoading()"
+      (formSubmit)="onLogin($event)">
+    </app-dynamic-form>
+    
+    @if (authStore.error()) {
+      <p class="error-msg">{{ authStore.error() }}</p>
+    }
+    
+    <p class="switch-auth">
+     have an account? <a routerLink="/register">register</a>
+    </p>
+  </div>
+</div>

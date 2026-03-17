@@ -1,0 +1,27 @@
+<form (submit)="onSubmit($event)" class="dynamic-form-container">
+  @if (formValues()) {
+    @for (field of fields(); track field.name) {
+      <div class="field-group">
+        <label [for]="field.name" class="label">{{ field.label }}</label>
+        
+        <input
+          [id]="field.name"
+          [type]="field.type"
+          [placeholder]="field.placeholder || ''"
+          [ngModel]="formValues()[field.name]"
+          (ngModelChange)="updateValue(field.name, $event)"
+          [name]="field.name"
+          class="input-control"
+        />
+      </div>
+    }
+  }
+
+  <button type="submit" [disabled]="isLoading()" class="submit-button">
+    @if (isLoading()) {
+      <span class="spinner"></span>
+    } @else {
+      {{ submitLabel() }}
+    }
+  </button>
+</form>

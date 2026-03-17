@@ -1,0 +1,25 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <header class="auth-header">
+      <h1>create account</h1>
+      <p>join the best courses</p>
+    </header>
+
+    <app-dynamic-form 
+      [fields]="registerFields" 
+      submitLabel="create account"
+      [isLoading]="authStore.isLoading()"
+      (formSubmit)="onRegister($event)">
+    </app-dynamic-form>
+
+    @if (authStore.error()) {
+      <div class="error-container">
+        <p>{{ authStore.error() }}</p>
+      </div>
+    }
+
+    <footer class="auth-footer">
+      <p>Already have an account? <a routerLink="/login">Login here</a></p>
+    </footer>
+  </div>
+</div>

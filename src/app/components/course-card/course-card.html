@@ -1,0 +1,28 @@
+<div class="course-card">
+  <div class="course-image">
+    <img [src]="course().imageUrl || 'assets/images/course-placeholder.jpg'" [alt]="course().title">
+    @if (isEnrolled()) {
+      <span class="enrolled-badge">registered</span>
+    }
+  </div>
+
+  <div class="course-content">
+    <h3 class="course-title">{{ course().title }}</h3>
+    <p class="course-description">{{ course().description }}</p>
+    
+    <div class="course-footer">
+      <div class="course-meta">
+        <span class="instructor">Instructor: {{ course().instructorName }}</span>
+        <span class="duration">{{ course().duration }} hours</span>
+      </div>
+      
+      <button 
+        (click)="onAction()" 
+        [disabled]="isEnrolled()"
+        [class.btn-enrolled]="isEnrolled()"
+        class="btn-action">
+        {{ isEnrolled() ? 'Continue Learning' : 'Enroll in Course' }}
+      </button>
+    </div>
+  </div>
+</div>
